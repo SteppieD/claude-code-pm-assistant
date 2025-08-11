@@ -1,0 +1,29 @@
+# Data files
+data/
+*.db
+*.sqlite
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+
+# Personal braindumps  
+braindump-*.txt
+my-*.txt
+personal-*.txt
+today.txt
+
+# IDE
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Video recording files
+video-recording-guide.md
+claude-code-pm-assistant-outline.md
+braindump-workflow.md
+implementation-guide.md
+starter-kit/

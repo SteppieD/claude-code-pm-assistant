@@ -1,0 +1,11 @@
+{
+  "work_hours_per_day": 6,
+  "buffer_percentage": 30,
+  "work_days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  "break_duration": 15,
+  "break_frequency": 120,
+  "energy_pattern": "morning_person",
+  "max_concurrent_projects": 3,
+  "include_weekends": false,
+  "notification_time": "09:00"
+}
