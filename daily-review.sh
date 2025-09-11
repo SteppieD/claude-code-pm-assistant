@@ -20,21 +20,51 @@ echo ""
 
 # Check if Claude is available
 if command -v claude &> /dev/null; then
-    # Process the braindump
-    claude "Process this braindump and extract all projects, tasks, and deadlines. Output structured JSON." \
-      --agent braindump-processor < "$TEMP_FILE"
+    # Create data directory if it doesn't exist
+    mkdir -p data
     
-    echo ""
-    echo "📊 Opening your dashboard..."
+    # Save braindump for reference
+    BRAINDUMP_FILE="data/braindump-$(date +%Y%m%d-%H%M%S).txt"
+    cp "$TEMP_FILE" "$BRAINDUMP_FILE"
+    echo "📝 Braindump saved to: $BRAINDUMP_FILE"
     
-    # Open dashboard in default browser
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        open templates/dashboard.html
-    elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-        xdg-open templates/dashboard.html
+    # Process the braindump and save JSON output
+    JSON_OUTPUT="data/latest-projects.json"
+    echo "🤖 Processing braindump..."
+    
+    if claude "Process this braindump and extract all projects, tasks, and deadlines. Output structured JSON following the format in agents/braindump-processor.md" \
+      --agent braindump-processor < "$TEMP_FILE" > "$JSON_OUTPUT"; then
+        
+        echo "✅ Project data saved to: $JSON_OUTPUT"
+        
+        # Generate dynamic dashboard
+        if command -v node &> /dev/null; then
+            echo "🎨 Generating dynamic dashboard..."
+            if node generate-dashboard.js; then
+                echo "📊 Dashboard generated successfully!"
+            else
+                echo "⚠️  Dashboard generation failed, using fallback."
+            fi
+        else
+            echo "⚠️  Node.js not found. Install Node.js for dynamic dashboards."
+            echo "Using processed JSON data in: $JSON_OUTPUT"
+        fi
+        
+        # Open dashboard in default browser
+        echo "🌐 Opening your personalized dashboard..."
+        if [[ "$OSTYPE" == "darwin"* ]]; then
+            open templates/dashboard.html
+        elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+            xdg-open templates/dashboard.html
+        else
+            echo "Please open templates/dashboard.html in your browser"
+        fi
+        
     else
-        echo "Please open templates/dashboard.html in your browser"
+        echo "❌ Failed to process braindump. Check your input and try again."
+        echo "Braindump saved to: $BRAINDUMP_FILE"
     fi
+    
 else
     echo "⚠️  Claude Code not found. Please install it first:"
     echo "   Visit: https://claude.ai/code"

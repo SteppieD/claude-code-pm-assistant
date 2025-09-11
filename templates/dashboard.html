@@ -101,6 +101,21 @@
             background: #fff5f5;
         }
         
+        .task.high {
+            border-left-color: #ed8936;
+            background: #fffaf0;
+        }
+        
+        .task.medium {
+            border-left-color: #38b2ac;
+            background: #f0fdfa;
+        }
+        
+        .task.low {
+            border-left-color: #48bb78;
+            background: #f0fff4;
+        }
+        
         .task.completed {
             opacity: 0.6;
             text-decoration: line-through;
@@ -172,6 +187,15 @@
             padding-top: 20px;
             border-top: 1px solid #e2e8f0;
         }
+
+        .extraction-info {
+            background: #e6fffa;
+            border: 1px solid #38b2ac;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
     </style>
 </head>
 <body>
@@ -179,89 +203,135 @@
         <h1>📊 Project Management Dashboard</h1>
         <p class="subtitle">Transform chaos into clarity with Claude Code</p>
         
+        <div class="extraction-info">
+            <strong>📅 Data processed:</strong> 2025-01-15, 2:30:00 a.m. | 
+            <strong>🎯 Total estimated work:</strong> 13.5 hours
+             | <strong>😰 Stress level:</strong> medium
+        </div>
+        
         <div class="stats">
             <div class="stat-card">
-                <div class="stat-number">12</div>
+                <div class="stat-number">2</div>
                 <div class="stat-label">Active Projects</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">5</div>
+                <div class="stat-number">3</div>
                 <div class="stat-label">Due This Week</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">3</div>
+                <div class="stat-number">5</div>
                 <div class="stat-label">Urgent Tasks</div>
             </div>
             <div class="stat-card">
-                <div class="stat-number">68%</div>
+                <div class="stat-number">0%</div>
                 <div class="stat-label">On Track</div>
             </div>
         </div>
         
         <div class="section">
             <h2 class="section-title">🔥 Today's Priority Tasks</h2>
+            
             <div class="task urgent">
-                <input type="checkbox" id="task1">
+                <input type="checkbox" id="task1" >
                 <div class="task-content">
-                    <div class="task-title">Kids Science Fair - Build Volcano</div>
-                    <div class="task-meta">🏫 Personal • Due TODAY</div>
+                    <div class="task-title">Create website mockups</div>
+                    <div class="task-meta">
+                        💼 client work • 
+                        237 days overdue
+                         • Client ABC Website
+                    </div>
                 </div>
-                <span class="task-time">1 hr</span>
+                <span class="task-time">4h</span>
             </div>
             <div class="task urgent">
-                <input type="checkbox" id="task2">
+                <input type="checkbox" id="task2" >
                 <div class="task-content">
-                    <div class="task-title">Fix Email Automation</div>
-                    <div class="task-meta">🔧 Client Work • Clients complaining</div>
+                    <div class="task-title">Fix email server</div>
+                    <div class="task-meta">
+                        🔧 maintenance • 
+                        No deadline
+                        
+                    </div>
                 </div>
-                <span class="task-time">2 hrs</span>
+                <span class="task-time">2h</span>
             </div>
-            <div class="task">
-                <input type="checkbox" id="task3">
+            <div class="task high">
+                <input type="checkbox" id="task3" >
                 <div class="task-content">
-                    <div class="task-title">ACME Website Mockups</div>
-                    <div class="task-meta">💼 Client Work • Due end of month</div>
+                    <div class="task-title">Client review meeting</div>
+                    <div class="task-meta">
+                        💼 client work • 
+                        236 days overdue
+                         • Client ABC Website
+                    </div>
                 </div>
-                <span class="task-time">3 hrs</span>
+                <span class="task-time">1h</span>
             </div>
-            <div class="task">
-                <input type="checkbox" id="task4">
+            <div class="task high">
+                <input type="checkbox" id="task4" >
                 <div class="task-content">
-                    <div class="task-title">Invoice Johnson Corp</div>
-                    <div class="task-meta">💰 Admin • 2 months overdue</div>
+                    <div class="task-title">Kids soccer game</div>
+                    <div class="task-meta">
+                        🏠 personal • 
+                        236 days overdue
+                        
+                    </div>
                 </div>
-                <span class="task-time">30 min</span>
+                <span class="task-time">3h</span>
+            </div>
+            <div class="task high">
+                <input type="checkbox" id="task5" >
+                <div class="task-content">
+                    <div class="task-title">Invoice Smith LLC</div>
+                    <div class="task-meta">
+                        💼 client work • 
+                        No deadline
+                        
+                    </div>
+                </div>
+                <span class="task-time">0.5h</span>
+            </div>
+            <div class="task medium">
+                <input type="checkbox" id="task6" >
+                <div class="task-content">
+                    <div class="task-title">Record Module 4</div>
+                    <div class="task-meta">
+                        📝 content creation • 
+                        No deadline
+                         • Video Course Creation
+                    </div>
+                </div>
+                <span class="task-time">3h</span>
             </div>
         </div>
         
         <div class="section">
-            <h2 class="section-title">📅 Week Overview</h2>
+            <h2 class="section-title">📅 Project Timeline</h2>
             <div class="gantt-container">
-                <pre style="font-family: monospace; color: #4a5568;">
+                <pre style="font-family: monospace; color: #4a5568; font-size: 0.85em;">
 gantt
-    title Weekly Project Timeline
+    title Your Project Timeline
     dateFormat YYYY-MM-DD
     
     section 🚨 Critical
-    Kids Science Fair    :crit, 2025-01-15, 1d
-    Fix Email Bug        :crit, 2025-01-15, 1d
-    
+    Create website mockups :crit, 2025-01-16, 4h
+    Fix email server :crit, 2025-09-11, 2h
+
     section 💼 Client Work
-    ACME Mockups        :active, 2025-01-16, 3d
-    Smith Dashboard     :2025-01-19, 5d
-    
+    Create website mockups :crit, 2025-01-16, 4h
+    Client review meeting :2025-01-17, 1h
+
     section 📚 Content
-    Video Module 4      :2025-01-17, 2d
-    Blog Post 1         :2025-01-20, 1d
+    Record Module 4 :2025-09-11, 3h
                 </pre>
             </div>
         </div>
         
         <div class="section">
-            <h2 class="section-title">📈 Weekly Progress</h2>
+            <h2 class="section-title">📈 Progress Overview</h2>
             <div class="progress-bar">
-                <div class="progress-fill" style="width: 35%">
-                    35% Complete (7 of 20 tasks)
+                <div class="progress-fill" style="width: 0%">
+                    0% Complete (1 of 6 tasks)
                 </div>
             </div>
         </div>
@@ -269,14 +339,11 @@ gantt
         <div class="footer">
             <p>Generated with Claude Code PM Assistant | 
             <a href="https://github.com/SteppieD/claude-code-pm-assistant" style="color: #667eea;">GitHub</a> | 
-            Last updated: <span id="timestamp"></span></p>
+            Last updated: 2025-09-11, 4:01:09 p.m.</p>
         </div>
     </div>
     
     <script>
-        // Set current timestamp
-        document.getElementById('timestamp').textContent = new Date().toLocaleString();
-        
         // Task checkbox interactions
         document.querySelectorAll('.task input[type="checkbox"]').forEach(checkbox => {
             checkbox.addEventListener('change', function() {
@@ -294,12 +361,21 @@ gantt
         function updateProgress() {
             const total = document.querySelectorAll('.task').length;
             const completed = document.querySelectorAll('.task.completed').length;
-            const percentage = Math.round((completed / total) * 100);
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
             
             const progressFill = document.querySelector('.progress-fill');
-            progressFill.style.width = percentage + '%';
-            progressFill.textContent = `${percentage}% Complete (${completed} of ${total} tasks)`;
+            if (progressFill) {
+                progressFill.style.width = percentage + '%';
+                progressFill.textContent = `${percentage}% Complete (${completed} of ${total} tasks)`;
+            }
         }
+        
+        // Initialize completed tasks
+        document.querySelectorAll('.task input[type="checkbox"]:checked').forEach(checkbox => {
+            checkbox.closest('.task').classList.add('completed');
+        });
+        
+        updateProgress();
     </script>
 </body>
 </html>
