@@ -4,14 +4,35 @@ echo "================================================"
 echo "    🌅 Claude Code PM - Daily Review"
 echo "================================================"
 echo ""
-echo "Let's organize your day! What's on your mind?"
-echo "(Type everything, then press Ctrl+D when done)"
-echo ""
-echo "------------------------------------------------"
 
-# Create temporary file for braindump
-TEMP_FILE=$(mktemp)
-cat > "$TEMP_FILE"
+# Check if Claude is available first
+if command -v claude &> /dev/null; then
+    echo "🤖 Starting guided braindump session..."
+    echo ""
+    
+    # Use braindump-initiator agent to guide the user
+    TEMP_FILE=$(mktemp)
+    claude "Help this user do a complete brain dump. Guide them through getting everything out of their head - work, personal, deadlines, stress, everything. Be encouraging and ask follow-up questions to make sure they get it all out. Once they've dumped everything, just return their complete braindump text for processing." \
+      --agent braindump-initiator > "$TEMP_FILE"
+    
+    # Check if we got any content
+    if [[ ! -s "$TEMP_FILE" ]]; then
+        echo ""
+        echo "No braindump received. Let's try the manual approach:"
+        echo "What's on your mind? (Type everything, then press Ctrl+D)"
+        echo "------------------------------------------------"
+        cat > "$TEMP_FILE"
+    fi
+else
+    echo "Let's organize your day! What's on your mind?"
+    echo "(Type everything, then press Ctrl+D when done)"
+    echo ""
+    echo "------------------------------------------------"
+    
+    # Create temporary file for braindump
+    TEMP_FILE=$(mktemp)
+    cat > "$TEMP_FILE"
+fi
 
 echo ""
 echo "------------------------------------------------"

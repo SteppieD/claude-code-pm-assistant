@@ -20,18 +20,24 @@ Into this:
 
 ## 🚀 Quick Start (2 Minutes)
 
-### Option 1: Automatic Setup
+### Option 1: Guided Brain Dump (Recommended)
+```bash
+# Clone and start immediately
+git clone https://github.com/SteppieD/claude-code-pm-assistant.git
+cd claude-code-pm-assistant
+
+# AI will guide you through a complete brain dump
+./start-braindump.sh
+```
+
+### Option 2: Automatic Setup
 ```bash
 curl -sSL https://raw.githubusercontent.com/SteppieD/claude-code-pm-assistant/main/quick-start.sh | bash
 ```
 
-### Option 2: Manual Setup
+### Option 3: Manual Brain Dump
 ```bash
-# Clone the repository
-git clone https://github.com/SteppieD/claude-code-pm-assistant.git
-cd claude-code-pm-assistant
-
-# Run your first braindump
+# Traditional approach - you type everything yourself
 ./daily-review.sh
 ```
 
@@ -40,13 +46,20 @@ cd claude-code-pm-assistant
 ```
 claude-code-pm-assistant/
 ├── agents/                    # AI agents for processing
+│   ├── braindump-initiator.md # Guides you through brain dumps
 │   ├── braindump-processor.md # Extracts structure from chaos
 │   └── timeline-generator.md  # Creates realistic timelines
 ├── templates/                 # Visualization templates
-│   └── dashboard.html        # Interactive project dashboard
+│   └── dashboard.html        # Dynamic project dashboard (auto-generated)
 ├── examples/                  # Sample files to get started
 │   └── sample-braindump.txt  # Example messy input
-├── daily-review.sh           # Daily workflow automation
+├── data/                      # Your project data (auto-created)
+│   ├── braindump-*.txt       # Historical brain dumps
+│   └── latest-projects.json  # Processed project data
+├── start-braindump.sh        # 🌟 AI-guided brain dump (recommended)
+├── daily-review.sh           # Manual brain dump entry
+├── generate-dashboard.js     # Dynamic dashboard generator
+├── test-pipeline.sh          # Test the complete system
 └── quick-start.sh            # One-click setup script
 ```
 
