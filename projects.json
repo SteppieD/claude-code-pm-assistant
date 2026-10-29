@@ -1,0 +1,176 @@
+{
+  "projects": [
+    {
+      "category": "Client Work - Immediate",
+      "priority": "HIGH",
+      "items": [
+        {
+          "task": "OKPC leads check and confirmation",
+          "estimated_hours": 1,
+          "deadline": "Today/Tomorrow",
+          "status": "pending"
+        },
+        {
+          "task": "Hydrogen Client - Check Google Ads",
+          "estimated_hours": 1,
+          "deadline": "Today/Tomorrow",
+          "status": "pending"
+        },
+        {
+          "task": "Hydrogen Client - General Followup",
+          "estimated_hours": 0.5,
+          "deadline": "This week",
+          "status": "pending"
+        },
+        {
+          "task": "H2 Echelon SEO check and update",
+          "estimated_hours": 2,
+          "deadline": "This week",
+          "status": "pending"
+        },
+        {
+          "task": "QA Paint Quote website",
+          "estimated_hours": 2,
+          "deadline": "This week",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Business Development",
+      "priority": "HIGH",
+      "items": [
+        {
+          "task": "Follow up with podcast client lead",
+          "estimated_hours": 0.5,
+          "deadline": "Today/Tomorrow",
+          "status": "pending"
+        },
+        {
+          "task": "Update website with lead information",
+          "estimated_hours": 2,
+          "deadline": "This week",
+          "status": "pending"
+        },
+        {
+          "task": "Cold Calls",
+          "estimated_hours": 2,
+          "deadline": "This week",
+          "status": "pending",
+          "notes": "After website update"
+        }
+      ]
+    },
+    {
+      "category": "Development Projects",
+      "priority": "MEDIUM",
+      "items": [
+        {
+          "task": "Start building Fishing Website",
+          "estimated_hours": 8,
+          "deadline": "Next 2 weeks",
+          "status": "pending"
+        },
+        {
+          "task": "Start thinking about watch app",
+          "estimated_hours": 2,
+          "deadline": "Planning phase",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Content Creation",
+      "priority": "MEDIUM",
+      "items": [
+        {
+          "task": "Create video on trading bot",
+          "estimated_hours": 4,
+          "deadline": "This week",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Personal Development",
+      "priority": "LOW",
+      "items": [
+        {
+          "task": "Watch networking efficiency video",
+          "estimated_hours": 1,
+          "deadline": "When possible",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Networking",
+      "priority": "MEDIUM",
+      "items": [
+        {
+          "task": "Follow up with Videographer buddy for coffee",
+          "estimated_hours": 1.5,
+          "deadline": "This week",
+          "status": "pending"
+        },
+        {
+          "task": "Follow up with Jeremy",
+          "estimated_hours": 0.5,
+          "deadline": "This week",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "category": "Personal/Admin",
+      "priority": "MIXED",
+      "items": [
+        {
+          "task": "Pay credit card",
+          "estimated_hours": 0.25,
+          "deadline": "ASAP",
+          "status": "pending",
+          "priority": "HIGH"
+        },
+        {
+          "task": "Simply Computing Battery Warranty Followup",
+          "estimated_hours": 0.5,
+          "deadline": "This week",
+          "status": "pending"
+        },
+        {
+          "task": "Sign up volleyball team",
+          "estimated_hours": 0.5,
+          "deadline": "Check deadline",
+          "status": "pending"
+        },
+        {
+          "task": "Recycling day",
+          "estimated_hours": 0.25,
+          "deadline": "Check schedule",
+          "status": "pending"
+        },
+        {
+          "task": "Mortgage access information and update",
+          "estimated_hours": 1,
+          "deadline": "This week",
+          "status": "pending"
+        },
+        {
+          "task": "Drop off bike to dad's",
+          "estimated_hours": 1,
+          "deadline": "Thursday",
+          "status": "pending",
+          "priority": "HIGH"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_tasks": 20,
+    "total_estimated_hours": 32,
+    "categories": 7,
+    "high_priority_tasks": 8,
+    "this_week_tasks": 15
+  }
+}
